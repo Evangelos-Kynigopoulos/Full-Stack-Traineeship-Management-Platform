@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Traineeship Position</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background-color: #f1f1f1;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+        
+        .submit-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+        
+        .date-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .date-group .form-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+	<div style="position: absolute; top: 10px; right: 10px;">
+			<a th:href="@{/company/dashboard}" style="background-color: red; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px;">Back</a>	    
+	</div>
+	<div class="form-container">
+        <h1>Add New Traineeship Position</h1>
+        <form th:action="@{/traineeship/new}" th:object="${traineeship}" method="post">
+            <!-- Date Range -->
+            <div class="date-group">
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" name="endDate" required>
+                </div>
+            </div>
+            
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Work Description</label>
+                <textarea id="description" name="description" required 
+                          placeholder="Describe the work to be done during the traineeship..."></textarea>
+            </div>
+            
+            <!-- Required Skills -->
+            <div class="form-group">
+                <label>Required Skills (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill1" name="skills" value="Programming">
+                        <label for="skill1">Programming</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill2" name="skills" value="Data Analysis">
+                        <label for="skill2">Data Analysis</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill3" name="skills" value="Design">
+                        <label for="skill3">Design</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill4" name="skills" value="Project Management">
+                        <label for="skill4">Project Management</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill5" name="skills" value="Communication">
+                        <label for="skill5">Communication</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill6" name="skills" value="Research">
+                        <label for="skill6">Research</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Topics of Interest -->
+            <div class="form-group">
+                <label>Related Topics of Interest (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic1" name="interest" value="Artificial Intelligence">
+                        <label for="topic1">Artificial Intelligence</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic2" name="topics" value="Web Development">
+                        <label for="topic2">Web Development</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic3" name="topics" value="Cybersecurity">
+                        <label for="topic3">Cybersecurity</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic4" name="topics" value="Data Science">
+                        <label for="topic4">Data Science</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic5" name="topics" value="Business Analytics">
+                        <label for="topic5">Business Analytics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="topic6" name="topics" value="Mobile Development">
+                        <label for="topic6">Mobile Development</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Create Traineeship Position</button>
+        </form>
+    </div>
+</body>
+</html>

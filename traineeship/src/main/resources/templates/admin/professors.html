@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unavailable Traineeships</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+		.traineeship-list {
+		    max-width: 800px;
+		    margin: 0 auto;
+		}
+		    .traineeship-item {
+		    border-left: 4px solid #0d6efd;
+		    transition: transform 0.2s;
+		}
+		    .traineeship-item:hover {
+		    transform: translateX(5px);
+		}
+        .traineeship-card {
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .traineeship-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+		.btn-outline-danger {
+		    transition: all 0.2s ease;
+		}
+		.btn-outline-danger:hover {
+		    background-color: #dc3545;
+		    color: white;
+		}
+    </style>
+</head>
+<body>
+    <div class="container mt-4" >
+		 <div class="d-flex justify-content-between align-items-center mb-4">
+			<a th:href="@{/admin/dashboard}" style="background-color: red; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px;">Back</a>	    
+		 </div>
+
+		 <div class="traineeship-list">
+		     <div th:each="professor : ${professors}" class="traineeship-item mb-4 p-3 bg-white rounded shadow-sm">
+		         <div class="d-flex justify-content-between align-items-start mb-2">
+		             <div>
+		                 <h5 class="text-muted small" th:text="'Professor : ' + ${professor.fullName}">Professor Name</h5>
+					 </div>
+		             <!-- Apply Button -->
+					 <form th:action="@{/admin/assign_professor/{traineeshipId}/{id}(traineeshipId=${traineeship.id}, id=${professor.id})}" 
+					 					 					 											      method="post"
+					 					 					 											      class="btn btn-success btn-sm">
+					 				<input type="hidden" name="_method" value="assign">
+					 				 <button type="submit" class="bi bi-send-check">
+					 					 		<i class="bi bi-trash"></i> Assign Professor
+					 				</button>
+					 </form>
+		         </div>
+		     </div>
+		 </div>
+
+		 <style>
+    </div>
+</body>
+</html>
